@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { SERVICES, SALON_INFO, SERVICE_IMAGES, CATEGORY_FALLBACK_IMAGES, ServiceItem } from "@/data/salon";
-import { Clock, MessageCircle, Sparkles, ArrowLeft, Filter, Phone, Search, X } from "lucide-react";
+import { Clock, MessageCircle, Sparkles, ArrowLeft, Filter, Phone, Search, X, Calendar } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import { FadeIn } from "@/components/ui/MotionWrapper";
 
@@ -459,15 +459,13 @@ export function TrattamentiContent() {
                           </span>
                         </div>
 
-                        <a
-                          href={whatsappUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 py-2 px-3.5 text-xs font-semibold rounded-full bg-[#128C7E] hover:bg-[#0c6b60] text-white shadow-2xs hover:shadow transition-all shrink-0"
+                        <Link
+                          href={`/prenota?servizio=${encodeURIComponent(service.name)}`}
+                          className="inline-flex items-center gap-1.5 py-2 px-3.5 text-xs font-semibold rounded-full bg-[#2b2523] hover:bg-[#433834] text-white shadow-2xs hover:shadow transition-all shrink-0 group/btn"
                         >
-                          <MessageCircle className="w-3.5 h-3.5 text-white" />
-                          <span>Info & Prenota</span>
-                        </a>
+                          <Calendar className="w-3.5 h-3.5 text-[#e0c4a4] group-hover/btn:scale-110 transition-transform" />
+                          <span>Prenota</span>
+                        </Link>
                       </div>
                     </motion.div>
                   );
@@ -514,6 +512,13 @@ export function TrattamentiContent() {
 
           {/* Action Buttons */}
           <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+            <Link
+              href="/prenota"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full bg-[#2b2523] hover:bg-[#433834] text-white font-medium text-xs shadow-xs hover:shadow transition-all group"
+            >
+              <Calendar className="w-4 h-4 text-[#e0c4a4] group-hover:scale-110 transition-transform" />
+              <span>Prenota con Calendario Online</span>
+            </Link>
             <a
               href={`https://wa.me/${SALON_INFO.whatsappNumber}?text=${encodeURIComponent("Ciao Soleluna! ✨ Vorrei un consiglio personalizzato su quale trattamento è più indicato per me.")}`}
               target="_blank"
@@ -521,7 +526,7 @@ export function TrattamentiContent() {
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full bg-[#128C7E] hover:bg-[#0c6b60] text-white font-medium text-xs shadow-xs hover:shadow transition-all"
             >
               <MessageCircle className="w-4 h-4 text-white" />
-              <span>Richiedi un consiglio su WhatsApp</span>
+              <span>Consiglio su WhatsApp</span>
             </a>
             <a
               href={`tel:${SALON_INFO.phone.replace(/\s+/g, '')}`}

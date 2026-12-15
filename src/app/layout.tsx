@@ -99,7 +99,12 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="it" className={`${sansFont.variable} ${serifFont.variable}`} suppressHydrationWarning>
+    <html
+      lang="it"
+      data-scroll-behavior="smooth"
+      className={`${sansFont.variable} ${serifFont.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         <link rel="icon" href="/icon.svg?v=2" type="image/svg+xml" />
         <link rel="alternate icon" href="/favicon.ico?v=2" />

@@ -1,8 +1,9 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { SALON_INFO } from "@/data/salon";
-import { MessageCircle, Phone, Sparkles, Shield, Heart, ArrowDown, Star, MapPin } from "lucide-react";
+import { MessageCircle, Phone, Sparkles, Shield, Heart, ArrowDown, Star, MapPin, Calendar } from "lucide-react";
 import { motion } from "motion/react";
 import { SalonStatusBadge } from "@/components/SalonStatusBadge";
 
@@ -78,22 +79,22 @@ export function Hero() {
           >
             {/* Direct contact buttons */}
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 w-full sm:w-auto">
+              <Link
+                href="/prenota"
+                className="w-full sm:w-[260px] h-12 inline-flex items-center justify-center gap-2.5 px-5 rounded-full bg-[#2b2523] hover:bg-[#433834] text-white font-medium text-sm shadow-md hover:shadow-lg transition-all hover:-translate-y-0.5 text-center group cursor-pointer"
+              >
+                <Calendar className="w-4 h-4 text-[#e0c4a4] shrink-0 group-hover:scale-110 transition-transform" />
+                <span>Prenota Appuntamento</span>
+              </Link>
+
               <a
                 href={`https://wa.me/${SALON_INFO.whatsappNumber}?text=${encodeURIComponent("Ciao Soleluna! ✨ Vorrei verificare la disponibilità per un appuntamento in salone.")}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-[260px] h-12 inline-flex items-center justify-center gap-2.5 px-5 rounded-full bg-[#128C7E] hover:bg-[#0c6b60] text-white font-medium text-sm shadow-md hover:shadow-lg transition-all hover:-translate-y-0.5 text-center group cursor-pointer"
-              >
-                <MessageCircle className="w-4 h-4 text-white shrink-0 group-hover:scale-110 transition-transform" />
-                <span>Prenota su WhatsApp</span>
-              </a>
-
-              <a
-                href={`tel:${SALON_INFO.phone.replace(/\s+/g, '')}`}
                 className="w-full sm:w-[260px] h-12 inline-flex items-center justify-center gap-2.5 px-5 rounded-full bg-white hover:bg-[#faf6f1] text-[#2b2523] border border-[#d8c8b8] font-medium text-sm shadow-2xs hover:shadow transition-all text-center group"
               >
-                <Phone className="w-4 h-4 text-[#b38b59] shrink-0 group-hover:scale-110 transition-transform" />
-                <span>Chiama: {SALON_INFO.phone}</span>
+                <MessageCircle className="w-4 h-4 text-[#128C7E] shrink-0 group-hover:scale-110 transition-transform" />
+                <span>Scrivici su WhatsApp</span>
               </a>
             </div>
 

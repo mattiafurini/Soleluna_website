@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { SERVICES, SALON_INFO, SERVICE_IMAGES, CATEGORY_FALLBACK_IMAGES, ServiceItem } from "@/data/salon";
-import { Clock, MessageCircle, Sparkles, ArrowRight } from "lucide-react";
+import { Clock, MessageCircle, Sparkles, ArrowRight, Calendar } from "lucide-react";
 import { FadeIn, StaggerContainer, StaggerItem } from "@/components/ui/MotionWrapper";
 
 export function ServicesSection() {
@@ -105,15 +105,13 @@ export function ServicesSection() {
                     </span>
                   </div>
 
-                  <a
-                    href={whatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 py-2 px-4 text-xs font-semibold rounded-full bg-[#128C7E] hover:bg-[#0c6b60] text-white shadow-2xs hover:shadow transition-all shrink-0"
+                  <Link
+                    href={`/prenota?servizio=${encodeURIComponent(service.name)}`}
+                    className="inline-flex items-center gap-1.5 py-2 px-4 text-xs font-semibold rounded-full bg-[#2b2523] hover:bg-[#433834] text-white shadow-2xs hover:shadow transition-all shrink-0 group/btn"
                   >
-                    <MessageCircle className="w-3.5 h-3.5 text-white" />
-                    <span>Info & Prenota</span>
-                  </a>
+                    <Calendar className="w-3.5 h-3.5 text-[#e0c4a4] group-hover/btn:scale-110 transition-transform" />
+                    <span>Prenota</span>
+                  </Link>
                 </div>
               </StaggerItem>
             );

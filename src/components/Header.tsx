@@ -13,6 +13,8 @@ import {
   Star,
   Layers,
   Heart,
+  Calendar,
+  Sparkles,
 } from "lucide-react";
 import { SolelunaLogoIcon } from "@/components/SolelunaLogoIcon";
 import { SalonStatusBadge } from "@/components/SalonStatusBadge";
@@ -42,11 +44,18 @@ export function Header() {
     }
   };
 
+  const handleBookingLinkClick = () => {
+    if (pathname === "/prenota") {
+      window.dispatchEvent(new CustomEvent("soleluna:reset-booking"));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
   const navLinks = [
-    { label: "Chi Siamo", id: "chi-siamo", icon: Heart },
+    { label: "Home", href: "/", icon: Sparkles },
     { label: "Trattamenti", href: "/trattamenti", icon: Layers },
-    { label: "Perché Noi", id: "perche-noi", icon: ShieldCheck },
-    { label: "Recensioni", id: "recensioni", icon: Star },
+    { label: "Prenota", href: "/prenota", icon: Calendar, highlight: true },
+    { label: "Chi Siamo", id: "chi-siamo", icon: Heart },
     { label: "Dove Siamo", id: "dove-siamo", icon: MapPin },
   ];
 
@@ -118,6 +127,15 @@ export function Header() {
             >
               Trattamenti
             </Link>
+            <Link
+              href="/prenota"
+              onClick={handleBookingLinkClick}
+              className={`transition-colors cursor-pointer ${
+                pathname === "/prenota" ? "text-[#b38b59] font-semibold" : "hover:text-[#b38b59]"
+              }`}
+            >
+              Prenota Online
+            </Link>
             <a
               href="#perche-noi"
               onClick={(e) => handleNavClick(e, "perche-noi")}
@@ -164,15 +182,14 @@ export function Header() {
             </a>
 
             {/* Desktop CTA */}
-            <a
-              href={`https://wa.me/${SALON_INFO.whatsappNumber}?text=${encodeURIComponent("Ciao Soleluna! Vorrei richiedere informazioni sulle disponibilità per un appuntamento.")}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hidden lg:inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs font-semibold uppercase tracking-wider rounded-full bg-[#128C7E] hover:bg-[#0c6b60] text-white shadow-xs hover:shadow transition-all hover:-translate-y-0.5"
+            <Link
+              href="/prenota"
+              onClick={handleBookingLinkClick}
+              className="hidden lg:inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs font-semibold uppercase tracking-wider rounded-full bg-[#2b2523] hover:bg-[#433834] text-white shadow-xs hover:shadow transition-all hover:-translate-y-0.5"
             >
-              <MessageCircle className="w-4 h-4 text-white" />
-              Prenota su WhatsApp
-            </a>
+              <Calendar className="w-4 h-4 text-[#e0c4a4]" />
+              Prenota Online
+            </Link>
           </div>
         </div>
       </header>
@@ -189,15 +206,21 @@ export function Header() {
       >
         {navLinks.map((item, idx) => {
           const Icon = item.icon;
-          const isTrattamentiActive = item.href && pathname === item.href;
+          const isItemActive = item.href && pathname === item.href;
+          const isHighlight = "highlight" in item && item.highlight;
 
           if (item.href) {
             return (
               <Link
                 key={idx}
                 href={item.href}
-                className={`flex flex-col items-center justify-center py-1.5 px-2.5 rounded-xl transition-colors ${
-                  isTrattamentiActive
+                onClick={item.href === "/prenota" ? handleBookingLinkClick : undefined}
+                className={`flex flex-col items-center justify-center py-1.5 px-2.5 rounded-xl transition-all ${
+                  isHighlight
+                    ? isItemActive
+                      ? "bg-[#2b2523] text-[#e0c4a4] font-semibold shadow-xs"
+                      : "bg-[#f4ede4] text-[#9c7545] font-semibold hover:bg-[#ebdccf]"
+                    : isItemActive
                     ? "text-[#9c7545] font-semibold"
                     : "text-[#7a6d64] hover:text-[#2b2523]"
                 }`}

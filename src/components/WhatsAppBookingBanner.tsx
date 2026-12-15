@@ -1,7 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { SALON_INFO } from "@/data/salon";
-import { MessageCircle, Phone, Clock, Sparkles, ShieldCheck, Heart } from "lucide-react";
+import { MessageCircle, Phone, Clock, Sparkles, ShieldCheck, Heart, Calendar } from "lucide-react";
 import { FadeIn } from "@/components/ui/MotionWrapper";
 import { SolelunaLogoIcon } from "@/components/SolelunaLogoIcon";
 
@@ -56,22 +57,22 @@ export function WhatsAppBookingBanner() {
 
               {/* Main Action Buttons */}
               <div className="pt-3 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+                <Link
+                  href="/prenota"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full bg-[#2b2523] hover:bg-[#433834] text-white font-medium text-sm shadow-md hover:shadow-lg transition-all hover:-translate-y-0.5 group"
+                >
+                  <Calendar className="w-4 h-4 text-[#e0c4a4] group-hover:scale-110 transition-transform" />
+                  <span>Prenota con Calendario Online</span>
+                </Link>
+
                 <a
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full bg-[#128C7E] hover:bg-[#0c6b60] text-white font-medium text-sm shadow-md hover:shadow-lg transition-all group"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-[#128C7E] hover:bg-[#0c6b60] text-white font-medium text-sm shadow-md hover:shadow-lg transition-all group"
                 >
                   <MessageCircle className="w-4 h-4 text-white group-hover:scale-110 transition-transform" />
                   <span>Scrivici su WhatsApp</span>
-                </a>
-
-                <a
-                  href={`tel:${SALON_INFO.phone.replace(/\s+/g, '')}`}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-white hover:bg-[#faf6f1] text-[#2b2523] border border-[#d8c8b8] font-medium text-sm shadow-2xs hover:shadow transition-all group"
-                >
-                  <Phone className="w-4 h-4 text-[#b38b59] group-hover:scale-110 transition-transform" />
-                  <span>Chiama: {SALON_INFO.phone}</span>
                 </a>
               </div>
 
