@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { motion, AnimatePresence } from "motion/react";
@@ -125,12 +125,18 @@ export function PrenotaContent() {
   const [clientPhone, setClientPhone] = useState("");
   const [clientEmail, setClientEmail] = useState("");
   const [clientNotes, setClientNotes] = useState("");
-  const [privacyAccepted, setPrivacyAccepted] = useState(true);
+  const [privacyAccepted, setPrivacyAccepted] = useState(false);
+  const [honeypotWebsite, setHoneypotWebsite] = useState("");
+  const formOpenedAtRef = useRef<number>(0);
 
   // Submission state
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [submissionError, setSubmissionError] = useState("");
+
+  useEffect(() => {
+    formOpenedAtRef.current = Date.now();
+  }, []);
 
   // Sync initial query if query string changes
   useEffect(() => {
@@ -152,6 +158,9 @@ export function PrenotaContent() {
     setClientPhone("");
     setClientEmail("");
     setClientNotes("");
+    setPrivacyAccepted(false);
+    setHoneypotWebsite("");
+    formOpenedAtRef.current = Date.now();
     setSubmissionError("");
     setIsSubmitted(false);
     setCurrentStep(1);
@@ -361,6 +370,8 @@ Gentile Soleluna, vi chiedo cortesemente di verificare la disponibilità nell'ag
           phone: clientPhone,
           email: clientEmail,
           notes: fullNotes,
+          website: honeypotWebsite,
+          elapsedMs: formOpenedAtRef.current > 0 ? Date.now() - formOpenedAtRef.current : 0,
         }),
       });
 
@@ -1041,6 +1052,23 @@ Gentile Soleluna, vi chiedo cortesemente di verificare la disponibilità nell'ag
                   />
                 </div>
 
+                {/* Honeypot anti-bot field (hidden from real users) */}
+                <div
+                  aria-hidden="true"
+                  className="absolute -left-[9999px] top-auto w-px h-px overflow-hidden opacity-0 pointer-events-none"
+                >
+                  <label htmlFor="booking-website">Sito web</label>
+                  <input
+                    id="booking-website"
+                    name="website"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={honeypotWebsite}
+                    onChange={(e) => setHoneypotWebsite(e.target.value)}
+                  />
+                </div>
+
                 {/* Privacy Consent */}
                 <div className="pt-2 flex items-start gap-2.5 text-xs text-[#73655c]">
                   <input
@@ -1051,7 +1079,16 @@ Gentile Soleluna, vi chiedo cortesemente di verificare la disponibilità nell'ag
                     className="mt-0.5 rounded text-[#9c7545] focus:ring-[#9c7545]"
                   />
                   <label htmlFor="privacy-check" className="cursor-pointer text-[11px] leading-tight">
-                    Acconsento al trattamento dei miei dati personali ai sensi del GDPR per la gestione della richiesta di prenotazione da parte di Soleluna S.a.s.
+                    Acconsento al trattamento dei miei dati personali ai sensi del GDPR per la gestione della richiesta di prenotazione da parte di Soleluna S.a.s. (
+                    <Link
+                      href="/privacy"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[#9c7545] underline underline-offset-2 hover:text-[#2b2523]"
+                    >
+                      leggi l&apos;informativa privacy
+                    </Link>
+                    ).
                   </label>
                 </div>
               </div>

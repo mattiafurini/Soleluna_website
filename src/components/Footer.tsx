@@ -140,9 +140,13 @@ export function Footer() {
 
         {/* Bottom copyright & Scroll to Top */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-[#80756c] gap-3">
-          <p>
-            © 2026 Soleluna Centro Estetico. Tutti i diritti riservati.
-          </p>
+          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-3 gap-y-1">
+            <p>© 2026 Soleluna Centro Estetico. Tutti i diritti riservati.</p>
+            <span className="hidden sm:inline text-[#4a403a]">•</span>
+            <Link href="/privacy" className="hover:text-white underline underline-offset-4 transition-colors">
+              Privacy &amp; Cookie Policy
+            </Link>
+          </div>
 
           <button
             onClick={scrollToTop}

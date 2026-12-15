@@ -1,6 +1,14 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { isSmtpConfigured, sendBookingNotificationEmail } from "@/lib/booking-email";
+import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
+
+const BOOKING_RATE_LIMIT = {
+  maxRequests: 5,
+  windowMs: 15 * 60 * 1000, // 15 minuti
+};
+
+const MIN_FORM_FILL_MS = 2500;
 
 function formatItalianDate(date: Date): string {
   const formatted = date.toLocaleDateString("it-IT", {
@@ -15,6 +23,23 @@ function formatItalianDate(date: Date): string {
 
 export async function POST(request: Request) {
   try {
+    const clientIp = getClientIp(request);
+    const rateLimit = checkRateLimit(`booking:${clientIp}`, BOOKING_RATE_LIMIT);
+    if (!rateLimit.allowed) {
+      return NextResponse.json(
+        {
+          error:
+            "Hai inviato troppe richieste in pochi minuti. Attendi qualche istante oppure contattaci direttamente su WhatsApp o telefonicamente.",
+        },
+        {
+          status: 429,
+          headers: {
+            "Retry-After": String(rateLimit.retryAfterSeconds),
+          },
+        }
+      );
+    }
+
     const body = await request.json();
     const {
       service,
@@ -28,7 +53,31 @@ export async function POST(request: Request) {
       phone,
       email,
       notes,
+      website,
+      elapsedMs,
     } = body;
+
+    // 1. Honeypot invisibile: se compilato, e quasi certamente un bot (risposta neutra senza invio mail)
+    if (typeof website === "string" && website.trim().length > 0) {
+      console.warn("[ANTISPAM] Richiesta ignorata (honeypot compilato).");
+      return NextResponse.json(
+        {
+          success: true,
+          message: "Richiesta ricevuta.",
+        },
+        { status: 201 }
+      );
+    }
+
+    // 2. Time trap: blocca invii automatici troppo rapidi o privi di tempo di compilazione
+    if (typeof elapsedMs !== "number" || !Number.isFinite(elapsedMs) || elapsedMs < MIN_FORM_FILL_MS) {
+      return NextResponse.json(
+        {
+          error: "Invio troppo rapido. Controlla i dati inseriti e riprova tra qualche secondo.",
+        },
+        { status: 400 }
+      );
+    }
 
     const cleanName = typeof name === "string" ? name.trim() : "";
     const cleanPhone = typeof phone === "string" ? phone.trim() : "";
@@ -158,27 +207,5 @@ export async function POST(request: Request) {
       { error: "Si è verificato un errore durante l'invio della richiesta." },
       { status: 500 }
     );
-  }
-}
-
-// Endpoint GET per consultare le richieste (predisposto per il pannello Admin)
-export async function GET() {
-  try {
-    if (!process.env.DATABASE_URL) {
-      return NextResponse.json({
-        message: "Database non ancora collegato. Imposta DATABASE_URL nel file .env",
-        bookings: [],
-      });
-    }
-
-    const bookings = await prisma.bookingRequest.findMany({
-      orderBy: { createdAt: "desc" },
-      take: 50,
-    });
-
-    return NextResponse.json({ bookings });
-  } catch (error) {
-    console.error("Errore recupero richieste:", error);
-    return NextResponse.json({ error: "Errore recupero richieste" }, { status: 500 });
   }
 }
