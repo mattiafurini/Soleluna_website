@@ -7,6 +7,7 @@ export interface ServiceItem {
   price?: string;
   benefit?: string;
   popular?: boolean;
+  image?: string;
 }
 
 export interface BusinessData {

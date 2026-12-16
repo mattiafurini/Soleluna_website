@@ -180,20 +180,20 @@ function serviceMatchesQuery(service: ServiceItem, rawQuery: string): boolean {
   return false;
 }
 
-export function TrattamentiContent() {
+export function TrattamentiContent({ services = SERVICES }: { services?: ServiceItem[] }) {
   const [activeCategory, setActiveCategory] = useState<CategoryFilter>("all");
   const [searchQuery, setSearchQuery] = useState("");
 
   const query = searchQuery.trim();
 
   // Filtro principale nella categoria corrente
-  const matchesCurrentCategory = SERVICES.filter(
+  const matchesCurrentCategory = services.filter(
     (s) => (activeCategory === "all" || s.category === activeCategory) && serviceMatchesQuery(s, query)
   );
 
   // Se l'utente ha digitato una ricerca che non dà risultati nella categoria selezionata
   // ma trova corrispondenze in altre categorie (es. ha "Viso" attivo e cerca "massaggio"):
-  const allCategoryMatches = query ? SERVICES.filter((s) => serviceMatchesQuery(s, query)) : [];
+  const allCategoryMatches = query ? services.filter((s) => serviceMatchesQuery(s, query)) : [];
 
   const isCrossCategoryFallback =
     activeCategory !== "all" &&
@@ -205,9 +205,9 @@ export function TrattamentiContent() {
 
   const getCategoryCount = (key: CategoryFilter) => {
     if (key === "all") {
-      return SERVICES.filter((s) => serviceMatchesQuery(s, query)).length;
+      return services.filter((s) => serviceMatchesQuery(s, query)).length;
     }
-    return SERVICES.filter((s) => s.category === key && serviceMatchesQuery(s, query)).length;
+    return services.filter((s) => s.category === key && serviceMatchesQuery(s, query)).length;
   };
 
   const handleResetFilters = () => {
@@ -391,7 +391,8 @@ export function TrattamentiContent() {
                 {filteredServices.map((service: ServiceItem) => {
                   const whatsappText = `Ciao Soleluna! ✨ Vorrei informazioni e disponibilità per il trattamento: "${service.name}".`;
                   const whatsappUrl = `https://wa.me/${SALON_INFO.whatsappNumber}?text=${encodeURIComponent(whatsappText)}`;
-                  const imageUrl = SERVICE_IMAGES[service.id] || CATEGORY_FALLBACK_IMAGES[service.category];
+                  const imageUrl =
+                    service.image || SERVICE_IMAGES[service.id] || CATEGORY_FALLBACK_IMAGES[service.category];
 
                   return (
                     <motion.div

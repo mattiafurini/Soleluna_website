@@ -7,14 +7,11 @@ import { SALON_INFO } from "@/data/salon";
 import {
   Phone,
   MapPin,
-  Clock,
   MessageCircle,
-  ShieldCheck,
-  Star,
   Layers,
-  Heart,
   Calendar,
   Sparkles,
+  ShoppingBag,
 } from "lucide-react";
 import { SolelunaLogoIcon } from "@/components/SolelunaLogoIcon";
 import { SalonStatusBadge } from "@/components/SalonStatusBadge";
@@ -55,7 +52,7 @@ export function Header() {
     { label: "Home", href: "/", icon: Sparkles },
     { label: "Trattamenti", href: "/trattamenti", icon: Layers },
     { label: "Prenota", href: "/prenota", icon: Calendar, highlight: true },
-    { label: "Chi Siamo", id: "chi-siamo", icon: Heart },
+    { label: "Prodotti", href: "/prodotti", icon: ShoppingBag },
     { label: "Dove Siamo", id: "dove-siamo", icon: MapPin },
   ];
 
@@ -96,7 +93,7 @@ export function Header() {
         {/* Main Navigation Row: Height is completely fixed (h-16 sm:h-18) to prevent any layout shifts */}
         <div className="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between h-16 sm:h-18">
           {/* Brand Logo */}
-          <Link href="/" className="flex items-center gap-2.5 group">
+          <Link href="/" className="flex items-center gap-2.5 group shrink-0">
             <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-gradient-to-tr from-[#9c7545] to-[#d8b88d] flex items-center justify-center text-white shadow-xs group-hover:scale-105 transition-transform shrink-0">
               <SolelunaLogoIcon className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
             </div>
@@ -111,56 +108,55 @@ export function Header() {
           </Link>
 
           {/* Desktop Nav */}
-          <nav className="hidden md:flex items-center gap-7 lg:gap-8 text-sm font-medium text-[#4a403a]">
+          <nav className="hidden md:flex items-center gap-5 lg:gap-6 xl:gap-7 text-sm font-medium text-[#4a403a]">
             <a
               href="#chi-siamo"
               onClick={(e) => handleNavClick(e, "chi-siamo")}
-              className="hover:text-[#b38b59] transition-colors cursor-pointer"
+              className="hover:text-[#b38b59] transition-colors cursor-pointer whitespace-nowrap"
             >
               Chi Siamo
             </a>
             <Link
               href="/trattamenti"
-              className={`transition-colors cursor-pointer ${
+              className={`transition-colors cursor-pointer whitespace-nowrap ${
                 pathname === "/trattamenti" ? "text-[#b38b59] font-semibold" : "hover:text-[#b38b59]"
               }`}
             >
               Trattamenti
             </Link>
             <Link
-              href="/prenota"
-              onClick={handleBookingLinkClick}
-              className={`transition-colors cursor-pointer ${
-                pathname === "/prenota" ? "text-[#b38b59] font-semibold" : "hover:text-[#b38b59]"
+              href="/prodotti"
+              className={`transition-colors cursor-pointer whitespace-nowrap ${
+                pathname === "/prodotti" ? "text-[#b38b59] font-semibold" : "hover:text-[#b38b59]"
               }`}
             >
-              Prenota Online
+              Prodotti
             </Link>
             <a
               href="#perche-noi"
               onClick={(e) => handleNavClick(e, "perche-noi")}
-              className="hover:text-[#b38b59] transition-colors cursor-pointer"
+              className="hidden xl:inline-block hover:text-[#b38b59] transition-colors cursor-pointer whitespace-nowrap"
             >
               Perché Noi
             </a>
             <a
               href="#recensioni"
               onClick={(e) => handleNavClick(e, "recensioni")}
-              className="hover:text-[#b38b59] transition-colors cursor-pointer"
+              className="hidden lg:inline-block hover:text-[#b38b59] transition-colors cursor-pointer whitespace-nowrap"
             >
               Recensioni
             </a>
             <a
               href="#dove-siamo"
               onClick={(e) => handleNavClick(e, "dove-siamo")}
-              className="hover:text-[#b38b59] transition-colors cursor-pointer"
+              className="hover:text-[#b38b59] transition-colors cursor-pointer whitespace-nowrap"
             >
               Dove Siamo
             </a>
           </nav>
 
           {/* Direct Actions on Right */}
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 shrink-0">
             {/* Direct Phone button on mobile */}
             <a
               href={`tel:${SALON_INFO.phone.replace(/\s+/g, '')}`}
@@ -185,9 +181,9 @@ export function Header() {
             <Link
               href="/prenota"
               onClick={handleBookingLinkClick}
-              className="hidden lg:inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs font-semibold uppercase tracking-wider rounded-full bg-[#2b2523] hover:bg-[#433834] text-white shadow-xs hover:shadow transition-all hover:-translate-y-0.5"
+              className="hidden md:inline-flex items-center justify-center gap-2 px-4 lg:px-5 py-2 lg:py-2.5 text-xs font-semibold uppercase tracking-wider rounded-full bg-[#2b2523] hover:bg-[#433834] text-white shadow-xs hover:shadow transition-all hover:-translate-y-0.5 whitespace-nowrap"
             >
-              <Calendar className="w-4 h-4 text-[#e0c4a4]" />
+              <Calendar className="w-4 h-4 text-[#e0c4a4] shrink-0" />
               Prenota Online
             </Link>
           </div>

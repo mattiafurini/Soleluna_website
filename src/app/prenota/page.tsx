@@ -3,6 +3,7 @@ import { Metadata } from "next";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { PrenotaContent } from "./PrenotaContent";
+import { getTreatments } from "@/sanity/lib/queries";
 import { Loader2 } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -31,13 +32,15 @@ function PrenotaLoadingFallback() {
   );
 }
 
-export default function PrenotaPage() {
+export default async function PrenotaPage() {
+  const treatments = await getTreatments();
+
   return (
     <div className="min-h-screen flex flex-col bg-[#faf8f5]">
       <Header />
       <main className="flex-1">
         <Suspense fallback={<PrenotaLoadingFallback />}>
-          <PrenotaContent />
+          <PrenotaContent services={treatments} />
         </Suspense>
       </main>
       <Footer />

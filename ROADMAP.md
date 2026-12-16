@@ -17,7 +17,7 @@ Elenco dei punti rimanenti prima della messa online definitiva e delle migliorie
     - `NEXT_PUBLIC_SALON_PHONE`
     - `NEXT_PUBLIC_SALON_EMAIL`
     - `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS`, `BOOKING_NOTIFY_EMAIL`
-  - Verificare con la titolare il listino trattamenti, le durate, gli orari e l'eventuale visualizzazione dei prezzi in `src/data/salon.ts`.
+  - Verificare con la titolare il listino trattamenti, le durate, gli orari (in `src/data/salon.ts`) e sostituire i prodotti/foto dimostrativi in `src/data/products.ts` con le referenze reali del salone.
 
 ---
 
@@ -26,7 +26,7 @@ Elenco dei punti rimanenti prima della messa online definitiva e delle migliorie
 - [ ] **Allineare URL canonico al dominio definitivo (`src/app/layout.tsx`)**
   - Verificare `openGraph.url` e JSON-LD `url` (attualmente `https://centroesteticosoleluna.it`) rispetto al dominio acquistato.
 - [ ] **Aggiungere `src/app/robots.ts` e `src/app/sitemap.ts`**
-  - Generare `robots.txt` e `sitemap.xml` includendo `/`, `/trattamenti`, `/prenota` e `/privacy` per facilitare l'indicizzazione su Google.
+  - Generare `robots.txt` e `sitemap.xml` includendo `/`, `/trattamenti`, `/prodotti`, `/prenota` e `/privacy` per facilitare l'indicizzazione su Google.
 - [ ] **Collegare Google Search Console & verificare anteprima social**
   - Testare i tag Open Graph dopo il primo deploy con HTTPS attivo.
 
@@ -37,7 +37,8 @@ Elenco dei punti rimanenti prima della messa online definitiva e delle migliorie
 - [ ] **Pulizia ESLint e componenti legacy**
   - Risolvere gli errori/warning preesistenti di `npm run lint` (`react-hooks/set-state-in-effect` / `prefer-const` e import inutilizzati) in `PrenotaContent.tsx`, `BookingFormSection.tsx`, `LocationSection.tsx`, `SalonStatusBadge.tsx` e negli altri componenti.
   - Valutare la rimozione di `src/components/BookingFormSection.tsx` se sostituito definitivamente dalla pagina dedicata `/prenota`.
-- [ ] **Database & Pannello Admin (fase successiva, se richiesto)**
-  - Attivare PostgreSQL (`DATABASE_URL`), eseguire `npx prisma db push` / migrazioni e realizzare una dashboard `/admin` autenticata (usando il modello `AdminUser` già presente in `prisma/schema.prisma`) per visualizzare e gestire gli stati `PENDING / CONFIRMED / DECLINED`.
+- [x] **Gestione autonoma catalogo trattamenti e prodotti (Sanity CMS Free)**
+  - Integrato **Sanity Studio** su `/studio` con schemi in italiano per **Trattamenti in Salone** e **Vetrina Prodotti**, webhook di aggiornamento su `/api/sanity/revalidate` e fallback automatico al catalogo statico.
+  - Da fare al lancio: creare il progetto su `sanity.io/manage`, impostare `NEXT_PUBLIC_SANITY_PROJECT_ID`, `NEXT_PUBLIC_SANITY_DATASET` e `SANITY_REVALIDATE_SECRET` nelle variabili d'ambiente, aggiungere l'URL del sito alle CORS origins su Sanity e invitare l'email dell'estetista tra i membri.
 - [ ] **Email automatica di riepilogo alla cliente (opzionale)**
   - Se si passerà a un dominio verificato (es. con SPF/DKIM o servizio API come Resend), inviare anche una mail di cortesia automatica all'indirizzo lasciato dalla cliente.

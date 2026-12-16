@@ -8,8 +8,11 @@ import { WhatsAppBookingBanner } from "@/components/WhatsAppBookingBanner";
 import { LocationSection } from "@/components/LocationSection";
 import { Footer } from "@/components/Footer";
 import { SectionDivider } from "@/components/SectionDivider";
+import { getTreatments } from "@/sanity/lib/queries";
 
-export default function Home() {
+export default async function Home() {
+  const treatments = await getTreatments();
+
   return (
     <div className="min-h-screen flex flex-col bg-[#faf8f5]">
       <Header />
@@ -18,7 +21,7 @@ export default function Home() {
         <SectionDivider />
         <AboutSection />
         <SectionDivider />
-        <ServicesSection />
+        <ServicesSection services={treatments} />
         <SectionDivider />
         <AtmosphereSection />
         <SectionDivider />

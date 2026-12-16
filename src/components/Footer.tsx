@@ -73,6 +73,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/prodotti" className="hover:text-white transition-colors">
+                  Vetrina Prodotti Domiciliari
+                </Link>
+              </li>
+              <li>
                 <Link href="/#atmosfera" className="hover:text-white transition-colors">
                   L&apos;Esperienza & Quiete
                 </Link>

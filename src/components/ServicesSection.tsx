@@ -6,10 +6,19 @@ import { SERVICES, SALON_INFO, SERVICE_IMAGES, CATEGORY_FALLBACK_IMAGES, Service
 import { Clock, MessageCircle, Sparkles, ArrowRight, Calendar } from "lucide-react";
 import { FadeIn, StaggerContainer, StaggerItem } from "@/components/ui/MotionWrapper";
 
-export function ServicesSection() {
-  // Mostriamo esattamente i 3 trattamenti iconici principali in Home Page (Viso, Corpo, Mani)
+export function ServicesSection({ services = SERVICES }: { services?: ServiceItem[] }) {
+  // Mostriamo i 3 trattamenti iconici in Home Page (preferendo i 3 classici o i preferiti da Sanity)
   const TOP_SERVICE_IDS = ["pulizia-viso", "drenante-anticellulite", "semipermanente-mani"];
-  const topServices = TOP_SERVICE_IDS.map((id) => SERVICES.find((s) => s.id === id)!).filter(Boolean);
+  const iconicMatches = TOP_SERVICE_IDS.map((id) => services.find((s) => s.id === id)).filter(
+    (s): s is ServiceItem => Boolean(s)
+  );
+  const topServices =
+    iconicMatches.length === 3
+      ? iconicMatches
+      : [
+          ...services.filter((s) => s.popular),
+          ...services.filter((s) => !s.popular),
+        ].slice(0, 3);
 
   const CATEGORY_LABELS: Record<string, string> = {
     viso: "Rituale Viso",
@@ -43,7 +52,7 @@ export function ServicesSection() {
           {topServices.map((service: ServiceItem) => {
             const whatsappText = `Ciao Soleluna! ✨ Vorrei informazioni e disponibilità per il trattamento: "${service.name}".`;
             const whatsappUrl = `https://wa.me/${SALON_INFO.whatsappNumber}?text=${encodeURIComponent(whatsappText)}`;
-            const imageUrl = SERVICE_IMAGES[service.id] || CATEGORY_FALLBACK_IMAGES[service.category];
+            const imageUrl = service.image || SERVICE_IMAGES[service.id] || CATEGORY_FALLBACK_IMAGES[service.category];
             const categoryLabel = CATEGORY_LABELS[service.category] || "Trattamento";
 
             return (

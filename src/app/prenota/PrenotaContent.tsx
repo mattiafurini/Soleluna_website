@@ -43,8 +43,6 @@ const CONSULTATION_SERVICE: ServiceItem = {
   popular: true,
 };
 
-const ALL_SERVICES_WITH_CONSULTATION = [CONSULTATION_SERVICE, ...SERVICES];
-
 const CATEGORIES = [
   { id: "tutti", label: "Tutti" },
   { id: "viso", label: "Viso" },
@@ -79,7 +77,12 @@ const MONTH_NAMES = [
 
 const WEEKDAY_NAMES = ["Lun", "Mar", "Mer", "Gio", "Ven", "Sab", "Dom"];
 
-export function PrenotaContent() {
+export function PrenotaContent({ services = SERVICES }: { services?: ServiceItem[] }) {
+  const allServicesWithConsultation = useMemo(
+    () => [CONSULTATION_SERVICE, ...services],
+    [services]
+  );
+
   const searchParams = useSearchParams();
   const initialServiceQuery = searchParams.get("servizio") || searchParams.get("trattamento") || "";
 
@@ -89,7 +92,7 @@ export function PrenotaContent() {
   // Step 1: Selected treatment
   const [selectedService, setSelectedService] = useState<ServiceItem | null>(() => {
     if (!initialServiceQuery) return null;
-    const found = ALL_SERVICES_WITH_CONSULTATION.find(
+    const found = allServicesWithConsultation.find(
       (s) => s.name.toLowerCase() === initialServiceQuery.toLowerCase() || s.id === initialServiceQuery
     );
     return found || null;
@@ -141,14 +144,14 @@ export function PrenotaContent() {
   // Sync initial query if query string changes
   useEffect(() => {
     if (initialServiceQuery) {
-      const found = ALL_SERVICES_WITH_CONSULTATION.find(
+      const found = allServicesWithConsultation.find(
         (s) => s.name.toLowerCase() === initialServiceQuery.toLowerCase() || s.id === initialServiceQuery
       );
       if (found) {
         setSelectedService(found);
       }
     }
-  }, [initialServiceQuery]);
+  }, [initialServiceQuery, allServicesWithConsultation]);
 
   // Reset form
   const handleResetForm = () => {
@@ -175,7 +178,7 @@ export function PrenotaContent() {
 
   // Filter services for catalog
   const filteredServices = useMemo(() => {
-    return ALL_SERVICES_WITH_CONSULTATION.filter((s) => {
+    return allServicesWithConsultation.filter((s) => {
       const matchesCategory = activeCategory === "tutti" || s.category === activeCategory;
       const matchesSearch =
         searchQuery.trim() === "" ||
@@ -184,7 +187,7 @@ export function PrenotaContent() {
         (s.benefit && s.benefit.toLowerCase().includes(searchQuery.toLowerCase()));
       return matchesCategory && matchesSearch;
     });
-  }, [activeCategory, searchQuery]);
+  }, [activeCategory, searchQuery, allServicesWithConsultation]);
 
   // Calendar calculations
   const today = useMemo(() => {
