@@ -3,6 +3,7 @@ import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { SALON_INFO } from "@/data/salon";
 import { SmoothScroll } from "@/components/SmoothScroll";
+import { SITE_URL } from "@/lib/site-url";
 
 const sansFont = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -33,7 +34,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Soleluna Centro Estetico & Benessere | Ferrara",
     description: "Trattamenti viso, corpo, massaggi e cura della persona a San Martino (Ferrara).",
-    url: "https://centroesteticosoleluna.it",
+    url: SITE_URL,
     siteName: "Soleluna Centro Estetico",
     locale: "it_IT",
     type: "website",
@@ -59,7 +60,7 @@ export default function RootLayout({
     "@type": "BeautySalon",
     name: SALON_INFO.name,
     legalName: SALON_INFO.companyName,
-    url: "https://centroesteticosoleluna.it",
+    url: SITE_URL,
     telephone: SALON_INFO.phone,
     address: {
       "@type": "PostalAddress",
